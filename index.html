@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, shrink-to-fit=no"
+    />
+    <title>Saboor Khan | eBay Account Handler Global Portfolio</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome Icons (v6) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(135deg, #f5f7fc 0%, #eef2f8 100%);
+        color: #1a2c3e;
+        line-height: 1.5;
+        padding: 1.5rem 1rem;
+      }
+
+      .container {
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+
+      /* Header / Hero Section */
+      .hero {
+        background: linear-gradient(135deg, #0b2b3b 0%, #123e4e 100%);
+        border-radius: 2rem;
+        padding: 2rem 1.5rem;
+        margin-bottom: 2rem;
+        color: white;
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "eBay";
+        font-size: 6rem;
+        font-weight: 800;
+        opacity: 0.05;
+        position: absolute;
+        bottom: -20px;
+        right: -10px;
+        pointer-events: none;
+        line-height: 1;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .badge {
+        background: #ffc107;
+        color: #0b2b3b;
+        padding: 0.3rem 0.9rem;
+        border-radius: 30px;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: inline-block;
+        margin-bottom: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+        font-weight: 800;
+        margin-bottom: 0.3rem;
+        letter-spacing: -0.02em;
+      }
+
+      .hero h2 {
+        font-size: 1.3rem;
+        font-weight: 500;
+        opacity: 0.9;
+        margin-bottom: 1rem;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+        max-width: 500px;
+        opacity: 0.85;
+        margin-bottom: 1.8rem;
+      }
+
+      .btn-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .btn {
+        padding: 0.7rem 1.5rem;
+        border-radius: 40px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+      }
+
+      .btn-primary {
+        background: #ffc107;
+        color: #0b2b3b;
+      }
+
+      .btn-primary:hover {
+        background: #ffd966;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-outline {
+        border: 1.5px solid white;
+        color: white;
+      }
+
+      .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-3px);
+      }
+
+      /* Section titles */
+      .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #0b2b3b;
+      }
+
+      .section-title i {
+        background: #ffc107;
+        padding: 8px;
+        border-radius: 50%;
+        font-size: 1.1rem;
+        color: #0b2b3b;
+      }
+
+      /* Global market flags row */
+      .market-flags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-bottom: 2rem;
+        justify-content: center;
+      }
+
+      .flag-badge {
+        background: white;
+        padding: 0.5rem 1.2rem;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      }
+
+      /* Performance cards */
+      .stores-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .store-card {
+        background: white;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .store-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.12);
+      }
+
+      .card-header {
+        background: #0b2b3b;
+        color: white;
+        padding: 1rem 1.2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .store-name {
+        font-weight: 700;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .market-tag {
+        background: #ffc107;
+        color: #0b2b3b;
+        padding: 0.2rem 0.7rem;
+        border-radius: 20px;
+        font-size: 0.65rem;
+        font-weight: 700;
+      }
+
+      .store-link {
+        background: #ffc107;
+        color: #0b2b3b;
+        padding: 0.35rem 0.9rem;
+        border-radius: 40px;
+        text-decoration: none;
+        font-size: 0.75rem;
+        font-weight: 600;
+        transition: 0.2s;
+        white-space: nowrap;
+      }
+
+      .store-link:hover {
+        background: white;
+        color: #0b2b3b;
+      }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+        padding: 1.2rem;
+        border-bottom: 1px solid #e9edf2;
+      }
+
+      .stat-item {
+        text-align: center;
+        padding: 0.6rem;
+        background: #f8fafd;
+        border-radius: 1rem;
+      }
+
+      .stat-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #5e6f8d;
+        font-weight: 600;
+      }
+
+      .stat-value {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #0b2b3b;
+        margin: 0.2rem 0 0;
+      }
+
+      .stat-sub {
+        font-size: 0.7rem;
+        color: #2c7a4d;
+        font-weight: 500;
+      }
+
+      .tasks-section {
+        padding: 0 1.2rem 1.2rem;
+      }
+
+      .tasks-title {
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+      }
+
+      .task-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 0.8rem;
+      }
+
+      .task {
+        background: #eef2ff;
+        padding: 0.3rem 0.8rem;
+        border-radius: 30px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #1e3a5f;
+      }
+
+      .task span {
+        font-weight: 800;
+        margin-right: 4px;
+      }
+
+      .funds {
+        background: #e6f7e6;
+        padding: 0.7rem;
+        border-radius: 1rem;
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        margin-top: 0.6rem;
+        font-size: 0.85rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      /* Featured section */
+      .featured-section {
+        background: white;
+        border-radius: 1.5rem;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      }
+
+      .product-show {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .product-info h3 {
+        font-size: 1.3rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .product-link {
+        background: #ffc107;
+        padding: 0.6rem 1.2rem;
+        border-radius: 40px;
+        text-decoration: none;
+        font-weight: 700;
+        color: #0b2b3b;
+        display: inline-block;
+        margin-top: 0.8rem;
+        font-size: 0.9rem;
+      }
+
+      .mock-badge {
+        background: #eef2f8;
+        padding: 0.4rem 0.9rem;
+        border-radius: 2rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+      }
+
+      /* Skills cards */
+      .skills-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.2rem;
+        margin-bottom: 2.5rem;
+      }
+
+      .skill-card {
+        background: white;
+        padding: 1.2rem;
+        border-radius: 1.3rem;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      }
+
+      .skill-card i {
+        font-size: 2rem;
+        background: #0b2b3b;
+        color: #ffc107;
+        padding: 0.7rem;
+        border-radius: 60px;
+        margin-bottom: 0.8rem;
+      }
+
+      .skill-card h3 {
+        font-size: 1rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .skill-card p {
+        font-size: 0.8rem;
+        color: #33475b;
+      }
+
+      /* Contact CTA */
+      .contact-section {
+        text-align: center;
+        background: #0b2b3b;
+        border-radius: 1.8rem;
+        padding: 2rem 1.2rem;
+        color: white;
+      }
+
+      .contact-section h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .contact-btn {
+        background: #ffc107;
+        color: #0b2b3b;
+        padding: 0.8rem 1.8rem;
+        border-radius: 40px;
+        text-decoration: none;
+        font-weight: 700;
+        display: inline-block;
+        margin-top: 1rem;
+        font-size: 0.95rem;
+      }
+
+      .footer-note {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.7rem;
+        color: #6c7a8e;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 680px) {
+        body {
+          padding: 0.8rem;
+        }
+        .hero {
+          padding: 1.8rem 1rem;
+        }
+        .hero h1 {
+          font-size: 1.9rem;
+        }
+        .hero h2 {
+          font-size: 1rem;
+        }
+        .hero p {
+          font-size: 0.85rem;
+        }
+        .btn {
+          padding: 0.6rem 1.2rem;
+          font-size: 0.8rem;
+        }
+        .stores-grid {
+          grid-template-columns: 1fr;
+        }
+        .section-title {
+          font-size: 1.3rem;
+        }
+        .stats-row {
+          grid-template-columns: 1fr 1fr;
+          gap: 0.5rem;
+        }
+        .stat-value {
+          font-size: 1.3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Hero / Introduction as Global eBay Account Handler -->
+      <div class="hero">
+        <div class="hero-content">
+          <div class="badge">
+            <i class="fas fa-globe"></i> Global eBay Account Handler
+          </div>
+          <h1>Saboor Khan</h1>
+          <h2>Multi-Marketplace Expert</h2>
+          <p>
+            Experienced eBay Account Handler managing accounts across US, UK,
+            EU, and AU marketplaces. I optimize listings, run Promoted Listings
+            campaigns, and handle daily operations for international sellers.
+          </p>
+          <div class="btn-group">
+            <a href="#stores" class="btn btn-primary"
+              ><i class="fab fa-ebay"></i> View Portfolio</a
+            >
+            <a href="#contact" class="btn btn-outline"
+              ><i class="fas fa-envelope"></i> Hire me</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio Performance Cards (Global Marketplace Results) -->
+      <div id="stores">
+        <div class="section-title">
+          <i class="fab fa-ebay"></i>
+          <span>Managed Accounts Performance (Global)</span>
+        </div>
+      </div>
+
+      <div class="stores-grid">
+        <!-- Account 1: Australia Marketplace (eBay AU) -->
+        <div class="store-card">
+          <div class="card-header">
+            <div class="store-name">
+              <i class="fab fa-ebay"></i> BrightWay Store
+              <span class="market-tag">AU</span>
+            </div>
+            <a href="#" class="store-link" target="_blank">Managed Account ↗</a>
+          </div>
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-label">90 DAY SALES</div>
+              <div class="stat-value">$22,508</div>
+              <div class="stat-sub">↑ +32% vs previous</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">ACTIVE LISTINGS</div>
+              <div class="stat-value">886</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">ORDERS (90D)</div>
+              <div class="stat-value">275</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">ACCOUNT HEALTH</div>
+              <div class="stat-value">98%</div>
+            </div>
+          </div>
+          <div class="tasks-section">
+            <div class="tasks-title">
+              <i class="fas fa-tasks"></i> VA Tasks Completed
+            </div>
+            <div class="task-list">
+              <div class="task">
+                <span>4</span> Promoted Listings campaigns optimized
+              </div>
+              <div class="task"><span>1</span> Case resolved</div>
+              <div class="task">
+                <span>12</span> eBay listing upgrades (item specifics)
+              </div>
+            </div>
+            <div class="mock-badge">
+              <i class="fas fa-chart-simple"></i> eBay Inventory & order
+              management
+            </div>
+          </div>
+        </div>
+
+        <!-- Account 2: Australia Marketplace (eBay AU - second store) -->
+        <div class="store-card">
+          <div class="card-header">
+            <div class="store-name">
+              <i class="fab fa-ebay"></i> KK Mart Store
+              <span class="market-tag">AU</span>
+            </div>
+            <a href="#" class="store-link" target="_blank">Managed Account ↗</a>
+          </div>
+          <div class="stats-row">
+            <div class="stat-item">
+              <div class="stat-label">90 DAY SALES</div>
+              <div class="stat-value">$12,290</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">ACTIVE LISTINGS</div>
+              <div class="stat-value">408</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">ORDERS</div>
+              <div class="stat-value">156</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">RETURN RATE</div>
+              <div class="stat-value">1.2%</div>
+            </div>
+          </div>
+          <div class="tasks-section">
+            <div class="tasks-title">
+              <i class="fas fa-bell"></i> Recent VA activities
+            </div>
+            <div class="task-list">
+              <div class="task"><span>1</span> shipment reconciliation</div>
+              <div class="task"><span>46</span> customer messages replied</div>
+              <div class="task">
+                <span>406</span> listings repriced (dynamic)
+              </div>
+            </div>
+            <div class="funds">
+              <span
+                ><i class="fas fa-wallet"></i> Managed Promoted Listings
+                spend</span
+              >
+              <strong>$1,254.66</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Global eBay Listing -->
+      <div class="featured-section">
+        <div class="product-show">
+          <div class="product-info">
+            <span class="mock-badge"
+              ><i class="fas fa-star" style="color: #ffc107"></i> GLOBAL BEST
+              SELLER (MANAGED)</span
+            >
+            <h3>🌟 Top Performing eBay Listing (Multi-Marketplace)</h3>
+            <p>
+              Fully optimized product page across US, UK, and AU: keyword-rich
+              titles, localized item specifics, enhanced eBay listing with rich
+              media & Gallery+. Running Promoted Listings with a strong ROAS of
+              4.8x across all targeted regions.
+            </p>
+            <a href="#" target="_blank" class="product-link"
+              ><i class="fab fa-ebay"></i> View optimized listing →</a
+            >
+          </div>
+          <div class="mock-badge">
+            <i class="fas fa-chart-line"></i> 500+ units/month globally
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Handler Skills & Services (Global eBay expertise) -->
+      <div class="section-title">
+        <i class="fas fa-tools"></i>
+        <span>eBay Account Handling Global Expertise</span>
+      </div>
+      <div class="skills-section">
+        <div class="skill-card">
+          <i class="fas fa-magnifying-glass"></i>
+          <h3>Product Research</h3>
+          <p>
+            Terapeak, Zik Analytics for global market niches & trend insights.
+          </p>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-file-lines"></i>
+          <h3>Listing Optimization</h3>
+          <p>
+            eBay SEO, Item Specifics, localized titles, video & gallery
+            enhancements.
+          </p>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-rectangle-ad"></i>
+          <h3>Global Promoted Listings</h3>
+          <p>
+            Manual & automatic campaigns, bid strategies across multiple eBay
+            marketplaces.
+          </p>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-boxes-stacked"></i>
+          <h3>eBay Inventory & Fulfillment</h3>
+          <p>
+            Global Shipping Program, stock sync, multi-location inventory
+            coordination.
+          </p>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-headset"></i>
+          <h3>Customer Support</h3>
+          <p>
+            Multi-region returns, feedback management, eBay Resolution Center.
+          </p>
+        </div>
+        <div class="skill-card">
+          <i class="fas fa-chart-pie"></i>
+          <h3>Data & Analytics</h3>
+          <p>
+            Terapeak research, profit dashboards, cross-marketplace performance
+            reports.
+          </p>
+        </div>
+      </div>
+
+      <!-- Real results highlight (Global eBay Account Handler context) -->
+      <div
+        class="featured-section"
+        style="background: linear-gradient(110deg, #fef7e0, white)"
+      >
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+          "
+        >
+          <div>
+            <h3><i class="fas fa-rocket"></i> Proven Global Results</h3>
+            <p>
+              Within 90 days, combined <strong>$34,798+ sales</strong> across
+              US, UK, and AU eBay accounts.<br />
+              Improved account health, reduced Promoted Listings ACoS, and
+              maintained excellent customer feedback worldwide.
+            </p>
+          </div>
+          <div style="font-size: 1.8rem; font-weight: 800; color: #0b2b3b">
+            +32% Growth
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact & CTA (Global eBay Account Handler) -->
+      <div id="contact" class="contact-section">
+        <h3>Need a Global eBay Expert? 🌍</h3>
+        <p>
+          I help eBay sellers scale worldwide with daily operations, listing
+          optimization, Promoted Listings, and catalog management across all
+          major marketplaces.
+        </p>
+        <a
+          href="https://my-portfolio-one-plum-79.vercel.app/"
+          class="contact-btn"
+          target="_blank"
+          ><i class="fas fa-paper-plane"></i> Contact Saboor Khan</a
+        >
+        <p style="margin-top: 1.2rem; font-size: 0.8rem; opacity: 0.8">
+          📧 saboork480@gmail.com
+        </p>
+      </div>
+
+      <div class="footer-note">
+        <i class="fab fa-ebay"></i> Global eBay Account Handler — experienced in
+        eBay Seller Hub US · UK · EU · AU · CA · Results-driven account
+        management worldwide
+      </div>
+    </div>
+  </body>
+</html>
